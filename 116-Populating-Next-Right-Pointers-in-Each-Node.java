@@ -24,26 +24,16 @@ class Node {
 class Solution {
     public Node connect(Node root) {
         if(root == null) return null;
-        Queue<Node> q = new LinkedList<>();
-        q.add(root);
-        q.add(null);
+        Node leftMost = root;
 
-        while(!q.isEmpty()){
-            Node curr = q.remove();
-           
-            if(curr == null){
-                if(q.isEmpty()) break;
-                q.add(null);
-            }
-            else{
-                curr.next = q.peek();
-                if(curr.left != null){
-                    q.add(curr.left);  
-                }
-                if(curr.right != null){
-                    q.add(curr.right);
+        while(leftMost != null && leftMost.left != null){
+            for(Node head = leftMost; head != null ; head = head.next){
+                head.left.next = head.right;
+                if(head.next != null){
+                    head.right.next = head.next.left;
                 }
             }
+            leftMost = leftMost.left;
         }
         return root;
     }
