@@ -6,21 +6,13 @@ class Solution {
     public String resultingString(String s) {
         if(s.length() == 1) return s;
 
-        Deque<Character> st = new ArrayDeque<>();
-        st.push(s.charAt(0));
-        
-        for(int i=1;i<s.length();i++){
-            if(!st.isEmpty() && valid(s.charAt(i),st.peek())) {
-                st.pop();  
-            }
-            else st.push(s.charAt(i));
-        }
-        
-        if(st.isEmpty()) return "";
         StringBuilder sb = new StringBuilder();
-        while(!st.isEmpty()){
-            sb.append(st.pop());
+        for(char ch : s.toCharArray()){
+            int n = sb.length();
+            if(n > 0 && valid(ch, sb.charAt(n-1))) sb.deleteCharAt(n-1);
+            
+            else sb.append(ch);
         }
-        return sb.reverse().toString();
+        return sb.toString();
     }
 }
